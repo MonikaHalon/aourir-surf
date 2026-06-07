@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aourir Surf — Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand:    #F5F0E8;
+    --sand-md: #EDE5D4;
+    --sand-dk: #D4C9B0;
+    --stone:   #8A8074;
+    --stone-dk:#4A443C;
+    --ink:     #1E1C18;
+    --ocean:   #3A7D8C;
+    --ocean-lt:#7AB8C4;
+    --coral:   #C8624A;
+    --white:   #FDFCF9;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body:    'Outfit', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── NAV ─────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(253,252,249,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--sand-md);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 600;
+    color: var(--ink); letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--ocean); }
+
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; color: var(--stone-dk);
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  .lang-switcher {
+    display: flex; gap: 4px;
+    font-size: 11px; font-weight: 500; letter-spacing: .06em;
+  }
+  .lang-btn {
+    padding: 3px 8px; border-radius: 20px; cursor: pointer;
+    border: 1px solid transparent; color: var(--stone);
+    background: none; font-family: var(--font-body);
+    font-size: 11px; letter-spacing: .06em;
+    transition: all .2s;
+  }
+  .lang-btn.active {
+    background: var(--sand-md); color: var(--ink);
+    border-color: var(--sand-dk);
+  }
+  .lang-btn:hover:not(.active) { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--coral); color: var(--white);
+    border: none; padding: 8px 20px; border-radius: 24px;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    font-family: var(--font-body); letter-spacing: .02em;
+    transition: opacity .2s;
+  }
+  .nav-cta:hover { opacity: .88; }
+
+  /* ── HERO ────────────────────────────── */
+  .hero {
+    min-height: 88vh;
+    background: var(--sand);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 48px 80px 80px;
+    gap: 64px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; right: -80px; top: -80px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: var(--sand-md); opacity: .5;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ocean);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 600; line-height: 1.1;
+    color: var(--ink); margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--ocean); }
+
+  .hero-sub {
+    font-size: 16px; color: var(--stone-dk);
+    max-width: 420px; line-height: 1.7; margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--ocean); color: var(--white);
+    border: none; padding: 12px 28px; border-radius: 28px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    font-family: var(--font-body); letter-spacing: .02em;
+    transition: opacity .2s;
+  }
+  .btn-primary:hover { opacity: .88; }
+
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    border: 1px solid var(--sand-dk); padding: 12px 28px; border-radius: 28px;
+    font-size: 14px; font-weight: 400; cursor: pointer;
+    font-family: var(--font-body);
+    transition: background .2s;
+  }
+  .btn-outline:hover { background: var(--sand-md); }
+
+  .hero-visual {
+    position: relative; display: flex;
+    align-items: center; justify-content: center;
+  }
+
+  .hero-img-placeholder {
+    width: 100%; aspect-ratio: 4/5;
+    background: var(--sand-md);
+    border-radius: 32px 32px 80px 32px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+    color: var(--stone); font-size: 13px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-img-placeholder svg { opacity: .4; }
+
+  .hero-badge {
+    position: absolute; bottom: -16px; left: -16px;
+    background: var(--white); border-radius: 16px;
+    padding: 16px 20px; border: 1px solid var(--sand-md);
+  }
+  .hero-badge-num {
+    font-family: var(--font-display);
+    font-size: 32px; font-weight: 600; color: var(--ocean);
+    line-height: 1;
+  }
+  .hero-badge-label {
+    font-size: 11px; color: var(--stone);
+    margin-top: 2px; font-weight: 400;
+  }
+
+  /* ── STATS ───────────────────────────── */
+  .stats {
+    background: var(--white);
+    padding: 64px 80px;
+    border-bottom: 1px solid var(--sand-md);
+  }
+
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .stat-item {
+    text-align: center; padding: 32px 24px;
+    border-right: 1px solid var(--sand-md);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 52px; font-weight: 600;
+    color: var(--ink); line-height: 1; margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-size: 12px; color: var(--stone);
+    font-weight: 400; letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION SHARED ──────────────────── */
+  .section { padding: 96px 80px; }
+  .section-alt { background: var(--sand); }
+
+  .section-tag {
+    font-size: 11px; font-weight: 500; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ocean);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600; line-height: 1.15;
+    color: var(--ink); margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-title em { font-style: italic; }
+
+  .section-sub {
+    font-size: 16px; color: var(--stone-dk);
+    max-width: 560px; line-height: 1.7;
+    font-weight: 300; margin-bottom: 48px;
+  }
+
+  /* ── MISSION ─────────────────────────── */
+  .mission-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .mission-img {
+    aspect-ratio: 1;
+    background: var(--sand-md); border-radius: 24px 80px 24px 24px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--stone); font-size: 13px;
+  }
+
+  .mission-pillars {
+    display: flex; flex-direction: column; gap: 20px;
+    margin-top: 32px;
+  }
+
+  .pillar {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px; background: var(--white);
+    border-radius: 12px; border: 1px solid var(--sand-md);
+  }
+
+  .pillar-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--sand); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .pillar-title { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .pillar-desc { font-size: 13px; color: var(--stone); line-height: 1.5; }
+
+  /* ── ACTIVITIES ──────────────────────── */
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .activity-card {
+    background: var(--white);
+    border: 1px solid var(--sand-md);
+    border-radius: 20px;
+    padding: 28px 20px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .2s, border-color .2s, background .2s;
+  }
+
+  .activity-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--ocean-lt);
+    background: #F0F8FA;
+  }
+
+  .activity-icon {
+    width: 64px; height: 64px; margin: 0 auto 16px;
+    background: var(--sand); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .activity-name {
+    font-size: 14px; font-weight: 500; color: var(--ink);
+    margin-bottom: 6px; line-height: 1.3;
+  }
+
+  .activity-desc {
+    font-size: 12px; color: var(--stone); line-height: 1.5;
+  }
+
+  /* ── ENROLL ──────────────────────────── */
+  .enroll-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+
+  .enroll-info .section-title { margin-bottom: 12px; }
+
+  .enroll-features {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-top: 32px;
+  }
+
+  .enroll-feat {
+    display: flex; gap: 12px; align-items: center;
+    font-size: 14px; color: var(--stone-dk);
+  }
+
+  .feat-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--ocean); flex-shrink: 0;
+  }
+
+  .enroll-form {
+    background: var(--white); border: 1px solid var(--sand-md);
+    border-radius: 24px; padding: 36px;
+  }
+
+  .form-title {
+    font-family: var(--font-display);
+    font-size: 24px; font-weight: 600;
+    margin-bottom: 6px; color: var(--ink);
+  }
+
+  .form-sub {
+    font-size: 13px; color: var(--stone);
+    margin-bottom: 28px; line-height: 1.5;
+  }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-label {
+    display: block; font-size: 12px; font-weight: 500;
+    color: var(--stone-dk); margin-bottom: 6px;
+    letter-spacing: .02em;
+  }
+
+  .form-input, .form-select {
+    width: 100%; padding: 10px 14px;
+    border: 1px solid var(--sand-dk);
+    border-radius: 10px; font-size: 14px;
+    font-family: var(--font-body);
+    background: var(--white); color: var(--ink);
+    outline: none; transition: border-color .2s;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus {
+    border-color: var(--ocean);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .form-submit {
+    width: 100%; background: var(--coral); color: var(--white);
+    border: none; padding: 13px; border-radius: 12px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    font-family: var(--font-body); margin-top: 8px;
+    transition: opacity .2s; letter-spacing: .02em;
+  }
+  .form-submit:hover { opacity: .88; }
+
+  .form-note {
+    font-size: 11px; color: var(--stone);
+    text-align: center; margin-top: 12px; line-height: 1.5;
+  }
+
+  /* ── STORY ───────────────────────────── */
+  .story-layout {
+    display: grid; grid-template-columns: 5fr 4fr;
+    gap: 80px; align-items: center;
+  }
+
+  blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 32px);
+    font-style: italic; font-weight: 400;
+    line-height: 1.4; color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  blockquote::before {
+    content: '"';
+    font-size: 80px; line-height: .6;
+    color: var(--sand-dk); display: block;
+    margin-bottom: 8px; font-style: normal;
+  }
+
+  .story-attribution {
+    font-size: 13px; color: var(--stone);
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .story-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--sand-md);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 16px;
+    color: var(--stone-dk); font-weight: 600;
+  }
+
+  .story-img {
+    aspect-ratio: 3/4; background: var(--sand-md);
+    border-radius: 24px 24px 24px 80px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--stone); font-size: 13px;
+  }
+
+  /* ── GALLERY ─────────────────────────── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 12px;
+  }
+
+  .gallery-item {
+    background: var(--sand-md); border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--stone); font-size: 12px;
+    min-height: 160px;
+  }
+
+  .gallery-item:first-child {
+    grid-row: 1 / 3; min-height: 332px;
+  }
+
+  /* ── PARTNERS ────────────────────────── */
+  .partners {
+    background: var(--white);
+    padding: 56px 80px;
+    border-top: 1px solid var(--sand-md);
+    border-bottom: 1px solid var(--sand-md);
+    text-align: center;
+  }
+
+  .partners-label {
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--stone); margin-bottom: 32px; font-weight: 500;
+  }
+
+  .partners-row {
+    display: flex; gap: 48px; align-items: center;
+    justify-content: center; flex-wrap: wrap;
+  }
+
+  .partner-logo {
+    height: 32px; background: var(--sand-md);
+    border-radius: 6px; opacity: .6;
+    display: flex; align-items: center; padding: 0 20px;
+    color: var(--stone); font-size: 12px; font-weight: 500;
+    letter-spacing: .04em;
+  }
+
+  /* ── NEWSLETTER ──────────────────────── */
+  .newsletter {
+    background: var(--sand);
+    padding: 80px;
+    text-align: center;
+  }
+
+  .newsletter-inner { max-width: 540px; margin: 0 auto; }
+
+  .newsletter-form {
+    display: flex; gap: 8px; margin-top: 32px;
+  }
+
+  .newsletter-input {
+    flex: 1; padding: 12px 18px;
+    border: 1px solid var(--sand-dk); border-radius: 28px;
+    font-size: 14px; font-family: var(--font-body);
+    background: var(--white); color: var(--ink);
+    outline: none; transition: border-color .2s;
+  }
+  .newsletter-input:focus { border-color: var(--ocean); }
+
+  .newsletter-btn {
+    background: var(--ocean); color: var(--white);
+    border: none; padding: 12px 24px; border-radius: 28px;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    font-family: var(--font-body); white-space: nowrap;
+    transition: opacity .2s;
+  }
+  .newsletter-btn:hover { opacity: .88; }
+
+  /* ── FOOTER ──────────────────────────── */
+  footer {
+    background: var(--ink); color: var(--sand-md);
+    padding: 56px 80px 32px;
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 600;
+    color: var(--white); margin-bottom: 12px;
+  }
+
+  .footer-desc {
+    font-size: 13px; color: var(--stone);
+    line-height: 1.6; font-weight: 300;
+  }
+
+  .footer-col-title {
+    font-size: 11px; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--stone);
+    margin-bottom: 16px;
+  }
+
+  .footer-links { display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a {
+    font-size: 13px; color: var(--sand-dk);
+    text-decoration: none; transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--stone);
+  }
+
+  /* ── WAVE DIVIDER ────────────────────── */
+  .wave-divider { display: block; width: 100%; height: 48px; }
+
+  /* ── ANIMATIONS ──────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp .6s ease both; }
+  .hero h1      { animation: fadeUp .6s ease .1s both; }
+  .hero-sub     { animation: fadeUp .6s ease .2s both; }
+  .hero-actions { animation: fadeUp .6s ease .3s both; }
+
+  /* ── RESPONSIVE HINT ─────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .hero { grid-template-columns: 1fr; padding: 60px 24px; }
+    .hero-visual { display: none; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .section { padding: 64px 24px; }
+    .mission-layout, .enroll-layout, .story-layout { grid-template-columns: 1fr; }
+    .activities-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .partners { padding: 40px 24px; }
+    .newsletter { padding: 64px 24px; }
+    footer { padding: 48px 24px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Aourir<span>Surf</span></div>
+  <div class="nav-links">
+    <a href="#mission">Mission</a>
+    <a href="#activities">Activities</a>
+    <a href="#enroll">Enrol a child</a>
+    <a href="#actions">Actions</a>
+    <a href="#contact">Contact</a>
+    <div class="lang-switcher">
+      <button class="lang-btn active">EN</button>
+      <button class="lang-btn">FR</button>
+      <button class="lang-btn">AR</button>
+    </div>
+  </div>
+  <button class="nav-cta">Join a beach clean</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Aourir · Souss-Massa · Morocco · est. 2025</p>
+    <h1>When a child<br>stands on a wave,<br>the beach is <em>already</em><br>protected.</h1>
+    <p class="hero-sub">We teach children to surf, to fish, to play — and to love the beach they live beside. A community from Aourir, for Aourir.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('enroll').scrollIntoView({behavior:'smooth'})">Enrol a child →</button>
+      <button class="btn-outline" onclick="document.getElementById('activities').scrollIntoView({behavior:'smooth'})">See our activities</button>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img-placeholder">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <path d="M6 34 C12 22, 24 18, 30 26 C36 34, 42 30, 46 22" stroke="#8A8074" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M4 40 C10 30, 22 26, 28 34 C34 42, 42 38, 46 30" stroke="#8A8074" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".5"/>
+        <circle cx="34" cy="10" r="6" stroke="#8A8074" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span>Photo: children surfing at Aourir beach</span>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-num">47</div>
+      <div class="hero-badge-label">children enrolled</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">47</div>
+      <div class="stat-label">Children enrolled</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Beach clean actions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">840 kg</div>
+      <div class="stat-label">Waste collected</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">63</div>
+      <div class="stat-label">Volunteers</div>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="section" id="mission">
+  <div class="mission-layout">
+    <div class="mission-img">
+      <span style="font-size:13px; color: var(--stone);">Photo: community gathering on the beach</span>
+    </div>
+    <div>
+      <p class="section-tag">Our mission</p>
+      <h2 class="section-title">The beach belongs<br>to <em>its children</em></h2>
+      <p class="section-sub">We are a community organisation from Aourir, protecting the Atlantic coastline through surf education, youth activities, and beach clean-up actions — because a child who loves the ocean will protect it.</p>
+      <div class="mission-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2C5.1 2 2 5.1 2 9s3.1 7 7 7 7-3.1 7-7-3.1-7-7-7z" stroke="#3A7D8C" stroke-width="1.2"/><path d="M6 9l2 2 4-4" stroke="#3A7D8C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="pillar-title">Youth empowerment</div>
+            <div class="pillar-desc">Surf lessons, games and creative activities give children confidence and new skills.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 14 C5 10, 9 8, 11 11 C13 14, 16 12, 17 9" stroke="#3A7D8C" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M1 16 C3 13, 8 11, 10 14 C12 17, 15 15, 17 12" stroke="#3A7D8C" stroke-width="1" stroke-linecap="round" fill="none" opacity=".5"/></svg>
+          </div>
+          <div>
+            <div class="pillar-title">Beach stewardship</div>
+            <div class="pillar-desc">Regular clean-up actions keep Aourir's coastline pristine and educate the community about plastic pollution.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="7" r="3" stroke="#3A7D8C" stroke-width="1.2"/><path d="M3 16c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#3A7D8C" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="pillar-title">Community roots</div>
+            <div class="pillar-desc">Born in Aourir, run by Aourir. Every decision is made with local families, not for them.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="section section-alt" id="activities">
+  <p class="section-tag">What we do</p>
+  <h2 class="section-title">Five ways to <em>grow</em><br>by the ocean</h2>
+  <p class="section-sub">Every activity is free for children from Aourir. Sessions run weekly, led by local instructors and volunteers.</p>
+
+  <div class="activities-grid">
+
+    <div class="activity-card">
+      <div class="activity-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M4 22 C8 14, 14 12, 18 18 C22 24, 28 22, 30 16" stroke="#3A7D8C" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M4 27 C8 20, 14 18, 18 23 C22 28, 28 26, 30 21" stroke="#3A7D8C" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".4"/>
+          <circle cx="22" cy="8" r="4" stroke="#C8624A" stroke-width="1.5" fill="none"/>
+          <line x1="22" y1="12" x2="22" y2="17" stroke="#C8624A" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="activity-name">Surf lessons</div>
+      <div class="activity-desc">From first steps on the board to riding your first wave. All levels, all ages.</div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="7" stroke="#3A7D8C" stroke-width="1.8" fill="none"/>
+          <path d="M16 9 L18 14 L24 14 L19 18 L21 24 L16 20 L11 24 L13 18 L8 14 L14 14 Z" stroke="#3A7D8C" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+          <ellipse cx="16" cy="16" rx="7" ry="3" stroke="#3A7D8C" stroke-width="1" fill="none" opacity=".3"/>
+        </svg>
+      </div>
+      <div class="activity-name">Beach volleyball</div>
+      <div class="activity-desc">Team games on the sand that build friendships and physical fitness.</div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M6 26 L10 18 L14 22 L18 14 L22 20 L26 12" stroke="#3A7D8C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="8" cy="10" r="3" stroke="#C8624A" stroke-width="1.2" fill="none"/>
+          <path d="M8 13 L8 24" stroke="#C8624A" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M5 16 L11 16" stroke="#C8624A" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="activity-name">Beach clean</div>
+      <div class="activity-desc">Monthly actions where children become guardians of their own coastline.</div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M8 20 L12 16 L16 18 L20 12 L24 14" stroke="#3A7D8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M16 24 L16 20" stroke="#3A7D8C" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 24 L20 24" stroke="#3A7D8C" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="22" cy="10" r="2" fill="#C8624A"/>
+          <path d="M22 12 Q18 16, 14 14" stroke="#C8624A" stroke-width="1" stroke-linecap="round" fill="none" stroke-dasharray="2 2"/>
+        </svg>
+      </div>
+      <div class="activity-name">Fishing</div>
+      <div class="activity-desc">Learning traditional fishing with local fishermen — patience, nature, heritage.</div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="10" cy="12" r="3" stroke="#3A7D8C" stroke-width="1.5" fill="none"/>
+          <circle cx="22" cy="12" r="3" stroke="#3A7D8C" stroke-width="1.5" fill="none"/>
+          <path d="M7 22c0-2.8 1.3-5 3-5s3 2.2 3 5" stroke="#3A7D8C" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+          <path d="M19 22c0-2.8 1.3-5 3-5s3 2.2 3 5" stroke="#3A7D8C" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+          <path d="M13 17 L19 17" stroke="#C8624A" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 2"/>
+        </svg>
+      </div>
+      <div class="activity-name">Games & play</div>
+      <div class="activity-desc">Creative games, art, and storytelling on the beach — joy as the foundation.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section" id="story">
+  <div class="story-layout">
+    <div>
+      <p class="section-tag">A child's story</p>
+      <blockquote>
+        I didn't know how to swim. Now I teach the younger ones how to paddle.
+      </blockquote>
+      <div class="story-attribution">
+        <div class="story-avatar">Y</div>
+        <div>
+          <strong style="font-size:14px; display:block;">Youssef, 11</strong>
+          <span style="color: var(--stone); font-size:13px;">Enrolled since June 2025 · Surf & beach clean</span>
+        </div>
+      </div>
+      <p style="margin-top: 32px; font-size: 14px; color: var(--stone-dk); line-height: 1.7;">
+        Youssef joined our first surf session with no experience and a lot of hesitation. Six months later he is one of our most enthusiastic participants — and he now helps us collect plastic every Saturday morning.
+      </p>
+    </div>
+    <div class="story-img">
+      <span>Photo: Youssef on the board</span>
+    </div>
+  </div>
+</section>
+
+<!-- ENROLL -->
+<section class="section section-alt" id="enroll">
+  <div class="enroll-layout">
+    <div class="enroll-info">
+      <p class="section-tag">Enrol a child</p>
+      <h2 class="section-title">Give a child<br>the <em>ocean</em></h2>
+      <p class="section-sub">All activities are free for children aged 6–16 from Aourir and the surrounding area. Simply fill in the form and we will be in touch within 48 hours.</p>
+      <div class="enroll-features">
+        <div class="enroll-feat"><div class="feat-dot"></div>Free for all children from Aourir</div>
+        <div class="enroll-feat"><div class="feat-dot"></div>Ages 6 to 16 welcome</div>
+        <div class="enroll-feat"><div class="feat-dot"></div>No experience needed</div>
+        <div class="enroll-feat"><div class="feat-dot"></div>Equipment provided</div>
+        <div class="enroll-feat"><div class="feat-dot"></div>Sessions every Saturday morning</div>
+        <div class="enroll-feat"><div class="feat-dot"></div>Supervised by trained instructors</div>
+      </div>
+    </div>
+
+    <div class="enroll-form">
+      <div class="form-title">Register your child</div>
+      <div class="form-sub">We will confirm your child's place and share session details by email or phone.</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Child's first name</label>
+          <input class="form-input" type="text" placeholder="e.g. Youssef">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Age</label>
+          <input class="form-input" type="number" placeholder="6–16" min="6" max="16">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Parent / guardian name</label>
+        <input class="form-input" type="text" placeholder="Full name">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Phone number</label>
+        <input class="form-input" type="tel" placeholder="+212 …">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email (optional)</label>
+        <input class="form-input" type="email" placeholder="your@email.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Activity interest</label>
+        <select class="form-select">
+          <option value="">All activities</option>
+          <option>Surf lessons</option>
+          <option>Beach volleyball</option>
+          <option>Beach clean</option>
+          <option>Fishing</option>
+          <option>Games & play</option>
+        </select>
+      </div>
+
+      <button class="form-submit">Register →</button>
+      <p class="form-note">Your information is used only to manage your child's enrolment. We never share it with third parties.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="actions">
+  <p class="section-tag">Recent actions</p>
+  <h2 class="section-title" style="margin-bottom:8px;">From the <em>beach</em></h2>
+  <p class="section-sub">Photos from our latest clean-ups, surf sessions, and community days.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item" style="border-radius: 20px 20px 20px 64px;">
+      <span>Photo: group surf session</span>
+    </div>
+    <div class="gallery-item">
+      <span>Photo: beach clean</span>
+    </div>
+    <div class="gallery-item">
+      <span>Photo: fishing lesson</span>
+    </div>
+    <div class="gallery-item">
+      <span>Photo: volleyball game</span>
+    </div>
+    <div class="gallery-item">
+      <span>Photo: children playing</span>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners">
+  <p class="partners-label">Partners & supporters</p>
+  <div class="partners-row">
+    <div class="partner-logo">Commune d'Aourir</div>
+    <div class="partner-logo">Province d'Agadir</div>
+    <div class="partner-logo">École locale</div>
+    <div class="partner-logo">Surf Morocco</div>
+    <div class="partner-logo">Your organisation</div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <div class="newsletter-inner">
+    <p class="section-tag" style="text-align:center;">Stay in touch</p>
+    <h2 class="section-title" style="text-align:center; font-size:36px;">Receive news<br>from <em>Aourir</em></h2>
+    <p style="font-size:15px; color:var(--stone-dk); line-height:1.7; text-align:center; font-weight:300;">One email per month — stories, upcoming actions, and photos from the beach. No spam, ever.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="your@email.com">
+      <button class="newsletter-btn">Subscribe</button>
+    </div>
+    <p style="font-size:11px; color:var(--stone); margin-top:12px; text-align:center;">
+      You can unsubscribe at any time. Your email is never shared.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">AourirSurf</div>
+      <p class="footer-desc">A community organisation protecting the beaches of Aourir through surf education, youth activities, and beach clean-up actions. Since 2025.</p>
+      <p style="margin-top:16px; font-size:12px; color:var(--stone);">Association loi marocaine · Annual report available on request</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Organisation</div>
+      <div class="footer-links">
+        <a href="#">Mission</a>
+        <a href="#">Our team</a>
+        <a href="#">Annual report</a>
+        <a href="#">Contact us</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Get involved</div>
+      <div class="footer-links">
+        <a href="#">Enrol a child</a>
+        <a href="#">Volunteer</a>
+        <a href="#">Join a beach clean</a>
+        <a href="#">Partner with us</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Follow us</div>
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">WhatsApp group</a>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="footer-col-title">Language</div>
+        <div style="display:flex; gap:8px; margin-top:4px;">
+          <span style="font-size:12px; color:var(--sand-md); cursor:pointer; padding:4px 10px; border:1px solid rgba(255,255,255,0.15); border-radius:20px;">EN</span>
+          <span style="font-size:12px; color:var(--stone); cursor:pointer; padding:4px 10px;">FR</span>
+          <span style="font-size:12px; color:var(--stone); cursor:pointer; padding:4px 10px;">AR</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Association Sportive Surf Aourir · Aourir, Souss-Massa, Maroc</span>
+    <span>Made with care for the beach</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
